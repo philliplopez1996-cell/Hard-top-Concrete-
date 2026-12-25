@@ -169,7 +169,7 @@ strong{font-weight:700}
 .big{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#141414;color:#fff}
 .big::backdrop{background:#141414}
 .big figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(66px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
-.big img{min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
+.big img{transition:opacity .15s;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
 .big figcaption{flex:none;font-weight:600}
 .big button{position:fixed;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:6px;background:rgba(20,20,20,.72);color:#fff;cursor:pointer}
 .big button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4}
@@ -364,3 +364,5 @@ footer nav a:hover{text-decoration:underline}
 }
 @media (max-width:345px){.top .btn.small{padding:0 8px;font-size:12px}.badge{width:62px;height:62px}}
 @media (max-width:599px){.addr a{font-size:clamp(14px,4.9vw,19px)}}
+/* a field that needs filling in stops below the top bar, label included */
+.contact input,.contact select,.contact textarea{scroll-margin:140px 0 40px}

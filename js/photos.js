@@ -78,6 +78,7 @@
   if (!box || !box.showModal) return;          // the link then simply opens the photo
   function show(n) {
     i = (n + links.length) % links.length; var a = links[i], im = box.querySelector('img');
+    im.style.opacity = '0'; im.onload = im.onerror = function () { im.style.opacity = ''; };   // never the last photo over the next caption
     im.src = a.getAttribute('href'); im.width = a.dataset.w; im.height = a.dataset.h; im.alt = a.querySelector('img').alt;
     box.querySelector('figcaption').textContent = a.parentNode.querySelector('figcaption').textContent;
   }

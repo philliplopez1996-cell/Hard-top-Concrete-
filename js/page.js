@@ -36,6 +36,8 @@
 
   var f = D.getElementById('contact-form'), note = f && f.querySelector('.note');
   if (!f) return;
+  // after sending, people come back to the thank-you page next to this one, whatever the site's address is
+  if (/^http/.test(location.protocol)) f.elements._next.value = new URL('thank-you.html', location.href.split('#')[0]).href;
   f.addEventListener('invalid', function () { f.classList.add('tried'); }, true);
   f.addEventListener('submit', function (e) {
     var name = f.elements.name; if (!name.value.trim()) { e.preventDefault(); name.value = ''; f.classList.add('tried'); name.focus(); note.textContent = 'Please add your name.'; return; }

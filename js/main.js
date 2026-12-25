@@ -133,7 +133,7 @@
   /* Past the intro the header becomes a dark bar, and gets its colour back on the way up. */
   function past() {
     var s = current && document.getElementById(current); if (!s) return;
-    var on = s.getBoundingClientRect().bottom < 76; if (html.classList.contains('past') === on) return;
+    var on = s.getBoundingClientRect().bottom < 270; if (html.classList.contains('past') === on) return;
     html.classList.toggle('past', on);
     if (on) html.dataset.tone = 'dark'; else if (intros[current] && intros[current].p != null) intros[current].show(intros[current].p); else html.dataset.tone = C.intros[current].tone[0][1];
   }
